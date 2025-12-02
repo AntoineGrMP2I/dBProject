@@ -1,0 +1,38 @@
+# Compiled class files
+*.class
+
+# JAR files (Oracle JDBC driver should be downloaded separately)
+*.jar
+*.war
+*.ear
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+
+# Build directories
+bin/
+target/
+out/
+build/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Log files
+*.log
+
+# Database connection config (if any)
+db.properties
+connection.properties
+
+# Compiled Oracle files
+oracle/
