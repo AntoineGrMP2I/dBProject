@@ -10,7 +10,7 @@ public class ClientService {
             System.out.print(label + " : ");
             String s = sc.nextLine().trim();
             if (!s.isEmpty()) return s;
-            System.out.println("❗ Valeur obligatoire.");
+            System.out.println("Valeur obligatoire.");
         }
     }
 
@@ -20,7 +20,7 @@ public class ClientService {
             String email = sc.nextLine().trim();
             if (email.contains("@") && email.contains(".")) return email;
 
-            System.out.println("❗ Email invalide.");
+            System.out.println("Email invalide.");
         }
     }
 
@@ -86,7 +86,7 @@ public class ClientService {
             }
 
             con.commit();
-            System.out.println("✅ Client créé avec ID = " + newId);
+            System.out.println("Client créé avec ID = " + newId);
             return newId;
 
         } catch (SQLException e) {
@@ -128,10 +128,10 @@ public class ClientService {
                         }
                     }
 
-                    System.out.println("❗ Aucun client avec cet ID.");
+                    System.out.println("Aucun client avec cet ID.");
 
                 } catch (NumberFormatException e) {
-                    System.out.println("❗ Format invalide.");
+                    System.out.println("Format invalide.");
                 }
             }
         }
@@ -152,7 +152,7 @@ public class ClientService {
         try {
             id = Integer.parseInt(txt);
         } catch (NumberFormatException e) {
-            System.out.println("❗ ID invalide.");
+            System.out.println("ID invalide.");
             return;
         }
 
@@ -169,8 +169,8 @@ public class ClientService {
             ps.setInt(1, id);
 
             int rows = ps.executeUpdate();
-            if (rows == 0) System.out.println("❗ Aucun client trouvé.");
-            else System.out.println("✔ Données client anonymisées");
+            if (rows == 0) System.out.println("Aucun client trouvé.");
+            else System.out.println("Données client anonymisées.");
         }
     }
 }

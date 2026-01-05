@@ -4,10 +4,9 @@ import java.sql.SQLException;
 
 public class DBConnection {
 
-    // ⚠️ ADAPTE CES 3 CONSTANTES À TON ORACLE XE WINDOWS
     private static final String URL = "jdbc:oracle:thin:@oracle1.ensimag.fr:1521:oracle1";
-    private static final String USER = "elhanafa";      // ou ton user projet
-    private static final String PASSWORD = "elhanafa"; // mets ton vrai mot de passe
+    private static final String USER = "greniean";
+    private static final String PASSWORD = "greniean";
 
     static {
         try {

@@ -10,11 +10,10 @@ public class MainMenu {
 
         try (Connection conn = DBConnection.getConnection();
              Scanner scanner = new Scanner(System.in)) {
-
-            System.out.println("Connexion Oracle OK.\n");
+            System.out.println("Utilisateur Oracle: " + conn.getMetaData().getUserName());
 
             // ---------------------------------------------------------
-            // 🔥 Identification client AVANT le menu
+            // Identification client AVANT le menu
             // ---------------------------------------------------------
             int currentClientId = ClientService.selectionnerOuCreerClient(conn, scanner);
             System.out.println("\n✔ Vous êtes connecté avec ID_CLIENT = " + currentClientId + "\n");
@@ -81,7 +80,7 @@ public class MainMenu {
                             System.out.println("Au revoir !");
                         }
 
-                        default -> System.out.println("❗ Choix invalide.\n");
+                        default -> System.out.println("Choix invalide.\n");
                     }
 
                 } catch (SQLException e) {
@@ -90,7 +89,7 @@ public class MainMenu {
             }
 
         } catch (SQLException e) {
-            System.out.println("❌ Impossible de se connecter à Oracle : " + e.getMessage());
+            System.out.println("Impossible de se connecter à Oracle : " + e.getMessage());
             e.printStackTrace();
         }
     }

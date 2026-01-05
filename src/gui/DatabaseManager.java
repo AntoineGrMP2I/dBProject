@@ -1,13 +1,12 @@
 import java.sql.*;
-import java.util.Properties;
 
 public class DatabaseManager {
     private static DatabaseManager instance;
     private Connection conn;
     
     private static final String URL = "jdbc:oracle:thin:@oracle1.ensimag.fr:1521:oracle1";
-    private static final String USERNAME = "ouaddahf"; 
-    private static final String PASSWORD = "ouaddahf"; 
+    private static final String USERNAME = "greniean"; 
+    private static final String PASSWORD = "greniean"; 
     
     private DatabaseManager() {
     }

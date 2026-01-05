@@ -3,7 +3,6 @@ import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 import java.sql.SQLException;
 import java.util.List;
-import java.util.ArrayList;
 
 public class ProductCatalogDialog extends JDialog {
     private ProductManager productManager;

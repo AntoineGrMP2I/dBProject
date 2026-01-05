@@ -46,6 +46,6 @@ public class CatalogueService {
             }
         }
 
-        System.out.println(); // ligne vide après le catalogue
+        System.out.println();
     }
 }

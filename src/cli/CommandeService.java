@@ -31,7 +31,7 @@ public class CommandeService {
             try {
                 idAdresse = Integer.parseInt(sc.nextLine().trim());
             } catch (Exception e) {
-                System.out.println("❌ ID adresse invalide.");
+                System.out.println("ID adresse invalide.");
                 return;
             }
         }
@@ -41,12 +41,12 @@ public class CommandeService {
         try {
             nbLignes = Integer.parseInt(sc.nextLine().trim());
         } catch (Exception e) {
-            System.out.println("❌ Nombre invalide.");
+            System.out.println("Nombre invalide.");
             return;
         }
 
         if (nbLignes <= 0) {
-            System.out.println("❌ Nombre de lignes doit être > 0.");
+            System.out.println("Nombre de lignes doit être > 0.");
             return;
         }
 
@@ -60,7 +60,7 @@ public class CommandeService {
             try {
                 idP = Integer.parseInt(sc.nextLine().trim());
             } catch (Exception e) {
-                System.out.println("❌ ID produit invalide.");
+                System.out.println("ID produit invalide.");
                 return;
             }
 
@@ -69,14 +69,14 @@ public class CommandeService {
             try {
                 q = Double.parseDouble(sc.nextLine().trim());
             } catch (Exception e) {
-                System.out.println("❌ Quantité invalide.");
+                System.out.println("Quantité invalide.");
                 return;
             }
 
             System.out.print("Type (VRAC / PRECOND) : ");
             String t = sc.nextLine().trim().toUpperCase();
             if (!t.equals("VRAC") && !t.equals("PRECOND")) {
-                System.out.println("❌ Type invalide.");
+                System.out.println("Type invalide.");
                 return;
             }
 
@@ -108,9 +108,9 @@ public class CommandeService {
 
         } catch (SQLException e) {
             if (e.getMessage().contains("ORA-20100"))
-                System.out.println("❌ Stock insuffisant.");
+                System.out.println("Stock insuffisant.");
             else if (e.getMessage().contains("ORA-20101"))
-                System.out.println("❌ Produit hors saison.");
+                System.out.println("Produit hors saison.");
             else
                 System.out.println("Erreur SQL : " + e.getMessage());
             return;
@@ -144,7 +144,7 @@ public class CommandeService {
        =========================================================== */
     public static void afficherFactureCommande(Connection conn, int idCommande) throws SQLException {
 
-        System.out.println("\n===== 🧾 FACTURE COMMANDE " + idCommande + " =====");
+        System.out.println("\n===== FACTURE COMMANDE " + idCommande + " =====");
 
         double total = 0;
 
@@ -229,11 +229,11 @@ public class CommandeService {
             try (CallableStatement cs = conn.prepareCall("{call cloturer_commande(?)}")) {
                 cs.setInt(1, id);
                 cs.execute();
-                System.out.println("✔ Commande clôturée.");
+                System.out.println("Commande clôturée.");
             }
 
         } catch (Exception e) {
-            System.out.println("❌ Erreur : " + e.getMessage());
+            System.out.println("Erreur : " + e.getMessage());
         }
     }
 
@@ -269,7 +269,7 @@ public class CommandeService {
         try {
             id = Integer.parseInt(sc.nextLine().trim());
         } catch (Exception e) {
-            System.out.println("❌ ID invalide.");
+            System.out.println("ID invalide.");
             return;
         }
 
@@ -296,7 +296,7 @@ public class CommandeService {
                         rang, type, nom, q, pu, st);
             }
 
-            if (!any) System.out.println("❌ Aucune ligne.");
+            if (!any) System.out.println("Aucune ligne.");
             else System.out.printf("Total lignes : %.2f €%n", total);
 
         } catch (SQLException e) {
@@ -317,11 +317,11 @@ public class CommandeService {
             try (CallableStatement cs = conn.prepareCall("{ call ANNULER_COMMANDE(?) }")) {
                 cs.setInt(1, id);
                 cs.execute();
-                System.out.println("✔ Commande annulée !");
+                System.out.println("Commande annulée !");
             }
 
         } catch (Exception e) {
-            System.out.println("❌ Erreur : " + e.getMessage());
+            System.out.println("Erreur : " + e.getMessage());
         }
     }
 }

@@ -6,15 +6,13 @@ import java.sql.Statement;
 
 public class SimpleQuery {
 
-    // ⚠️ adapte ces infos à TA base locale
-    private static final String URL      = "jdbc:oracle:thin:@localhost:1521/XEPDB1";
-    private static final String USER     = "system";          // ou ton user projet
-    private static final String PASSWORD = "oracle123"; // à changer
+    private static final String URL      = "jdbc:oracle:thin:@localhost:1521/oracle1";
+    private static final String USER     = "greniean";
+    private static final String PASSWORD = "greniean";
 
     public static void main(String[] args) {
         System.out.println("=== Test connexion Oracle ===");
 
-        // Pas obligé de faire Class.forName avec ojdbc6, mais on peut le mettre :
         try {
             Class.forName("oracle.jdbc.driver.OracleDriver");
             System.out.println("Driver Oracle chargé.");

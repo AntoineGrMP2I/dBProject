@@ -1,8 +1,7 @@
 # Compiled class files
 *.class
 
-# JAR files (Oracle JDBC driver should be downloaded separately)
-*.jar
+
 *.war
 *.ear
 
